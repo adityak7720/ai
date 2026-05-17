@@ -1,0 +1,29 @@
+message="Hello World"
+print("orignal message",message)
+encrypted_val=[]
+encrypted_and=[]
+for ch in message :
+    
+    Asschi=ord(ch)
+    Xor=Asschi^127
+    And=Asschi&127
+    encrypted_val.append(Xor)
+    encrypted_and.append(And)
+
+print("Encrypred value:",encrypted_val)
+print("Encrypred value Using And:",encrypted_and)
+
+#decryption code 
+
+decryption_val=""
+    
+for value in encrypted_val:
+     
+    Origna_Asschi= value^127
+    Origna_char=chr(Origna_Asschi)
+    decryption_val+= Origna_char
+
+print("Decrypted value :",decryption_val)
+
+
+

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diffie Hellman Key Exchange</title>
+</head>
+
+<body>
+
+    <h2>Diffie-Hellman Key Exchange</h2>
+
+    <script>
+
+        let p = 23;
+        let g = 5;
+
+        let alicePrivate = 6;
+        let bobPrivate = 15;
+
+        let alicePublic = (g ** alicePrivate) % p;
+        let bobPublic = (g ** bobPrivate) % p;
+
+        let aliceSecret = (bobPublic ** alicePrivate) % p;
+        let bobSecret = (alicePublic ** bobPrivate) % p;
+
+        document.write("<h3>Public Values</h3>");
+        document.write("Prime Number (p): " + p + "<br>");
+        document.write("Generator (g): " + g + "<br><br>");
+
+        document.write("<h3>Alice Public Key:</h3> " + alicePublic + "<br>");
+        document.write("<h3>Bob Public Key:</h3> " + bobPublic + "<br>");
+
+        document.write("<h3>Shared Secret Key for Alice:</h3> " + aliceSecret + "<br>");
+        document.write("<h3>Shared Secret Key for Bob:</h3> " + bobSecret + "<br>");
+
+    </script>
+
+</body>
+</html>

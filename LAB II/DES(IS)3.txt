@@ -1,0 +1,110 @@
+# Simplified DES Algorithm (Manual Working)
+
+# Initial Permutation Table
+IP = [2, 6, 3, 1, 4, 8, 5, 7]
+
+# Final Permutation Table
+FP = [4, 1, 3, 5, 7, 2, 8, 6]
+
+# Expansion Table
+EP = [4, 1, 2, 3, 2, 3, 4, 1]
+
+# P4 Table
+P4 = [2, 4, 3, 1]
+
+# S-Boxes
+S0 = [
+    [1, 0, 3, 2],
+    [3, 2, 1, 0],
+    [0, 2, 1, 3],
+    [3, 1, 3, 2]
+]
+
+S1 = [
+    [0, 1, 2, 3],
+    [2, 0, 1, 3],
+    [3, 0, 1, 0],
+    [2, 1, 0, 3]
+]
+
+# Permutation Function
+def permute(bits, table):
+    return ''.join(bits[i - 1] for i in table)
+
+# XOR Function
+def xor(a, b):
+    result = ""
+
+    for i in range(len(a)):
+        if a[i] == b[i]:
+            result += "0"
+        else:
+            result += "1"
+
+    return result
+
+# S-Box Function
+def sbox_lookup(bits, sbox):
+
+    row = int(bits[0] + bits[3], 2)
+    col = int(bits[1] + bits[2], 2)
+
+    value = sbox[row][col]
+
+    return format(value, '02b')
+
+# DES Round Function
+def fk(bits, key):
+
+    left = bits[:4]
+    right = bits[4:]
+
+    expanded = permute(right, EP)
+
+    xor_result = xor(expanded, key)
+
+    left_part = xor_result[:4]
+    right_part = xor_result[4:]
+
+    s0 = sbox_lookup(left_part, S0)
+    s1 = sbox_lookup(right_part, S1)
+
+    combined = s0 + s1
+
+    p4 = permute(combined, P4)
+
+    left_result = xor(left, p4)
+
+    return left_result + right
+
+# Swap Function
+def swap(bits):
+    return bits[4:] + bits[:4]
+
+# Main Program
+
+plaintext = input("Enter 8-bit Plain Text : ")
+key = input("Enter 8-bit Key : ")
+
+print("\nInitial Plaintext :", plaintext)
+
+# Initial Permutation
+ip = permute(plaintext, IP)
+print("After Initial Permutation :", ip)
+
+# Round 1
+round1 = fk(ip, key)
+print("After Round 1 :", round1)
+
+# Swap
+swapped = swap(round1)
+print("After Swap :", swapped)
+
+# Round 2
+round2 = fk(swapped, key)
+print("After Round 2 :", round2)
+
+# Final Permutation
+ciphertext = permute(round2, FP)
+
+print("\nEncrypted Cipher Text :", ciphertext)

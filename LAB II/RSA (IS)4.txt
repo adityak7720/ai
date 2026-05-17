@@ -1,0 +1,33 @@
+import math
+
+p1=13
+p2=7
+
+n=p1*p2
+
+ETF=(p1-1)*(p2-1)
+
+e=5
+
+while (e<ETF):
+
+    if math.gcd(e,ETF)==1:
+        break
+    e+=1
+d=4
+while (d<ETF):
+
+    if (d*e)%ETF==1:
+        break
+    d+=1
+
+print("Public key (e,n)",(e,n))
+print("Private kay(d,n)",(d,n))
+
+message=int(input("enter the orignal Number: "))
+
+encrypt=(message**e)%n
+print("Encrypted message:",encrypt)
+
+decrypt=(encrypt**d)%n
+print("Decrypted message: " , decrypt)

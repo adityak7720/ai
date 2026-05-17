@@ -1,0 +1,24 @@
+#Greedy Search Algorithm(Selection Sort)
+
+n=int(input("Enter no of elements in array :"))
+arr=[]
+for i in range(n):
+    value=int(input("Enter the Elements :"))
+    arr.append(value)
+
+print("un sorted array:",arr)
+
+#selection sort
+
+for i in range (n-1):
+    min_val=i
+
+    for j in range (i+1,n):
+        if arr[j]< arr[min_val]:
+            min_val=j
+            arr[i],arr[min_val]=arr[min_val],arr[i]
+
+    print("Pass ",i+1,":",arr)
+
+print("\nfinal Sorted Array :",arr)
+    

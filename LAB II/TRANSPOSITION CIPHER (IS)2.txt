@@ -1,0 +1,36 @@
+# Transposition cipher Text!
+
+orignal_mess=input("enter the orignal text: ")
+even=""
+odd=""
+
+for i in range(len(orignal_mess)):
+    if i%2==0:
+        even+= orignal_mess[i]
+    else:
+        odd+= orignal_mess[i]
+
+#Encryption of the message:
+
+Encrypted_Message=even+odd
+print("The encrypted message is :",Encrypted_Message)
+
+# Deccryption of the  message:
+
+
+mid=(len(Encrypted_Message)+1)//2
+
+even_part=Encrypted_Message[:mid]
+odd_part=Encrypted_Message[mid:]
+
+decrypted_message=""
+
+for i in range(len(odd_part)):
+    
+    decrypted_message+=even_part[i]
+    decrypted_message+=odd_part[i]
+
+if len(even_part)>len(odd_part):
+    decrypted_message+=even_part[-1]
+
+print("The Decrypted Message is : ",decrypted_message)

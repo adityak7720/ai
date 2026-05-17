@@ -1,0 +1,51 @@
+import javax.crypto.Cipher;
+import javax.crypto.KeyGenerator;
+import javax.crypto.SecretKey;
+import java.util.Base64;
+import java.util.Scanner;
+
+public class AESExample {
+
+    public static void main(String[] args) throws Exception {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Input plain text
+        System.out.print("Enter Plain Text: ");
+        String plainText = sc.nextLine();
+
+        // Generate AES Key
+        KeyGenerator keyGen = KeyGenerator.getInstance("AES");
+        keyGen.init(128); // AES Key Size
+        SecretKey secretKey = keyGen.generateKey();
+
+        // Create Cipher Object
+        Cipher cipher = Cipher.getInstance("AES");
+
+        // Encryption
+        cipher.init(Cipher.ENCRYPT_MODE, secretKey);
+
+        byte[] encryptedBytes = cipher.doFinal(plainText.getBytes());
+
+        String encryptedText =
+                Base64.getEncoder().encodeToString(encryptedBytes);
+
+        System.out.println("\nEncrypted Text: " + encryptedText);
+
+        // Decryption
+        cipher.init(Cipher.DECRYPT_MODE, secretKey);
+
+        byte[] decryptedBytes = cipher.doFinal(encryptedBytes);
+
+        String decryptedText = new String(decryptedBytes);
+
+        System.out.println("Decrypted Text: " + decryptedText);
+    }
+}
+
+
+output:
+Enter Plain Text: HELLO WORLD
+
+Encrypted Text: xY8pK2sD4eQw8nM4v7mX0Q==
+Decrypted Text: HELLO WORLD
